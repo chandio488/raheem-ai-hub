@@ -1,0 +1,4 @@
+.deploy-state.json
+worker/.deploy-state.json
+node_modules/
+.wrangler/

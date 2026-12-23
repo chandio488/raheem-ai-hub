@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAHEEM AI COMMAND CENTER</title>
+<meta name="description" content="ONE WEBSITE — MULTIPLE AI AGENTS — UNLIMITED POSSIBILITIES">
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:radial-gradient(900px 520px at 50% -10%,#092D69,#06132D 65%);color:#D9E8FF;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 110px}
+header{text-align:center;padding:10px 0 4px}
+header img.logo{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #F5B800;animation:none}
+header .site{font-size:21px;font-weight:900;color:#FFD45A;margin:8px 0 2px;letter-spacing:.5px}
+header h1{font-size:34px;line-height:1.15;margin:4px 0;color:#fff;font-weight:900}
+header .tag{color:#00CFFF;font-size:12px;letter-spacing:2px;font-weight:700}
+.goldline{height:2px;background:linear-gradient(90deg,transparent,#F5B800,transparent);margin:16px 0}
+.card{background:linear-gradient(160deg,rgba(9,45,105,.85),rgba(6,19,45,.92));border:1px solid rgba(245,184,0,.55);border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.card h2{margin:0 0 10px;font-size:19px;color:#FFD45A}
+.card h2 .num{color:#006EFF}
+textarea,input,select{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(245,184,0,.6);background:#0a1e44;color:#fff;font-size:16px;margin:6px 0;font-family:inherit}
+textarea{min-height:110px;resize:vertical}
+button{border:0;border-radius:999px;padding:14px 18px;font-size:15px;font-weight:900;cursor:pointer;text-transform:uppercase;letter-spacing:.4px}
+.btn-gold{background:linear-gradient(90deg,#F5B800,#FFD45A);color:#06132D;width:100%}
+.btn-blue{background:#092D69;color:#D9E8FF;border:2px solid #006EFF}
+.btn-cyan{background:transparent;color:#00CFFF;border:2px solid #00CFFF}
+.btn-small{padding:9px 13px;font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.modes{display:flex;gap:8px;margin:10px 0}.modes button{flex:1;background:transparent;color:#D9E8FF;border:2px solid rgba(245,184,0,.6)}
+.modes button.on{background:linear-gradient(90deg,#F5B800,#FFD45A);color:#06132D}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.filters button{padding:8px 12px;font-size:12px;background:#092D69;color:#D9E8FF;border:1px solid #006EFF}
+.filters button.on{background:linear-gradient(90deg,#F5B800,#FFD45A);color:#06132D}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.agent{background:rgba(255,255,255,.05);border:1px solid rgba(0,207,255,.35);border-radius:16px;padding:13px}
+.agent.sel{border-color:#F5B800;box-shadow:0 0 0 2px rgba(245,184,0,.5)}
+.agent h3{margin:0 0 4px;font-size:16px;color:#fff}
+.agent p{margin:4px 0;font-size:13px;line-height:1.55;color:#D9E8FF}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.4px;margin:2px 2px 2px 0}
+.p-connected{background:#0d5c2e;color:#b6ffd2}.p-key-slot{background:#6b4e00;color:#ffe9a8}
+.p-external{background:#123a7a;color:#bcd8ff}.p-self-host{background:#3d2a6b;color:#ddd0ff}
+.p-not-integratable{background:#6b1a1a;color:#ffc4c4}.p-class{background:transparent;border:1px solid #00CFFF;color:#00CFFF}
+.agent .acts{display:flex;gap:6px;margin-top:9px}.agent .acts button{flex:1}
+.result{background:rgba(255,255,255,.05);border:1px solid rgba(245,184,0,.5);border-radius:16px;padding:14px;margin:10px 0}
+.result h3{margin:0 0 6px;color:#FFD45A;font-size:16px}
+.result pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;line-height:1.65;margin:6px 0;color:#fff}
+.meta{font-size:12px;color:#00CFFF}
+.err{color:#ff9a9a;font-weight:700}
+.ok{color:#7CFC9A;font-weight:700}
+iframe#preview{width:100%;height:420px;border:2px solid #F5B800;border-radius:16px;background:#fff}
+.small{font-size:13px;line-height:1.6}
+a{color:#00CFFF}
+details{margin:6px 0}summary{cursor:pointer;color:#FFD45A;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid rgba(245,184,0,.3);padding:7px 4px;text-align:left}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid #F5B800;border-top-color:transparent;border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="raheem-logo.png" alt="Raheem">
+<div class="site">🌸RAHEEM AI COMMAND CENTER🌸</div>
+<h1>AI COMMAND CENTER</h1>
+<div class="tag">ONE WEBSITE — MULTIPLE AI AGENTS — UNLIMITED POSSIBILITIES</div>
+</header>
+<div class="goldline"></div>
+
+<section class="card">
+<h2><span class="num">01</span> — PROMPT BOX</h2>
+<textarea id="prompt" placeholder="Write your task here… English or Urdu. Example: Build a simple landing page for my live TV website"></textarea>
+<div class="modes">
+<button id="modeCompare" class="on">Compare Agents</button>
+<button id="modeRouter">Smart Router</button>
+<button id="modePipeline">Multi-Agent Pipeline</button>
+</div>
+<p class="small" id="modeHelp">Compare: same task goes to every selected connected agent. Results side by side — pick the best.</p>
+<button class="btn-gold" id="runBtn">▶ Run Task</button>
+<p class="small" id="runStatus"></p>
+<div id="results"></div>
+</section>
+
+<section class="card">
+<h2><span class="num">02</span> — AI AGENTS <span class="pill p-connected" id="agentCount">…</span></h2>
+<p class="small">Honest status on every card. <b>Connected</b> = runs here now. <b>Key Slot</b> = adapter ready, owner pastes a free key once. <b>External Access</b> = official site + copy-prompt handoff. <b>Self-Host</b> = open-source, needs a computer/server. Nothing fake runs here.</p>
+<div class="filters" id="filters"></div>
+<div class="grid" id="agentGrid"></div>
+</section>
+
+<section class="card">
+<h2><span class="num">03</span> — PROJECT WORKSPACE</h2>
+<input id="projName" placeholder="Project name">
+<textarea id="editor" style="min-height:220px;font-family:ui-monospace,monospace;font-size:13px" placeholder="HTML / code here. Use 'Send Result to Editor' from any agent result, or write your own."></textarea>
+<div class="row">
+<button class="btn-blue" id="previewBtn">Preview</button>
+<button class="btn-blue" id="saveBtn">Save Project</button>
+<button class="btn-cyan" id="exportBtn">Export File</button>
+</div>
+<p class="small" id="projStatus"></p>
+<iframe id="preview" sandbox="allow-scripts" title="Project Preview"></iframe>
+<h3 style="color:#FFD45A">My Projects</h3>
+<div id="projectList" class="small">Loading…</div>
+<h3 style="color:#FFD45A">History</h3>
+<div id="historyList" class="small">Loading…</div>
+</section>
+
+<section class="card">
+<h2><span class="num">04</span> — MORE WORKSPACES</h2>
+<p class="small">Image generation, video generation, voice and documents run in the owner's RAHEEM 488 hub — linked, not duplicated. Use Smart Router with an image/video task to get a ready prompt, then open the hub.</p>
+<div class="row">
+<button class="btn-blue" onclick="window.open('https://raheem488.pages.dev','_blank')">Open RAHEEM 488</button>
+<button class="btn-blue" onclick="window.open('https://raheemhub.pages.dev','_blank')">Open RaheemHub</button>
+</div>
+<p class="small">Terminal: no unsafe terminal runs on this production site. Terminal agents (Aider, OpenCode, Cline, Hermes) are Self-Host / External Access above — labelled honestly.</p>
+</section>
+
+<section class="card" id="adminCard" style="display:none">
+<h2><span class="num">05</span> — ADMIN COMMAND CENTER</h2>
+<div id="adminBody" class="small">Loading…</div>
+<h3 style="color:#FFD45A">Provider Key Slots (Owner Only)</h3>
+<p class="small">Paste a free API key once. Keys are encrypted on the server, never shown again, never sent back to the browser.</p>
+<div id="keySlots"></div>
+</section>
+
+<div class="goldline"></div>
+<p class="small" style="text-align:center">RAHEEM AI COMMAND CENTER · Free-first · No card · Real engines only</p>
+</div>
+
+<script>
+const API="https://raheem-command-center-api.chandiohamza73.workers.dev";
+const $=id=>document.getElementById(id);
+const token=()=>localStorage.getItem("r488token")||"";
+let AGENTS=[],SELECTED=new Set(["wai-qwen3-30b","wai-llama-3b"]),MODE="compare",FILTER="all",LAST_RUN=null,ROLE="visitor",KEYSLOTS={};
+const CLASS_LABEL={a:"Direct API",b:"Self-Host Open-Source",c:"External Access Only",d:"Not Directly Integratable"};
+const STATUS_LABEL={"connected":"🟢 Connected","key-slot":"🟡 Key Slot","external":"🔵 External Access","self-host":"🟣 Self-Host","not-integratable":"🔴 Not Integratable"};
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function api(path,body){
+  const r=await fetch(API+path,{method:body?"POST":"GET",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token()},body:body?JSON.stringify(body):undefined});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error||("HTTP "+r.status));
+  return d;
+}
+function agentRunnable(a){
+  if(a.status==="connected") return a.id;
+  if(a.status==="key-slot"){
+    const map={"gemini":"prov-gemini","openrouter":"prov-openrouter","groq":"prov-groq","zai":"prov-zai","openhands-cloud":"prov-openhands"};
+    return map[a.id]||null;
+  }
+  return null;
+}
+function renderFilters(){
+  const cats=["all","Connected Engine","Coding Agent","App Builder","Model API","Model Platform","Agent Ecosystem","Other"];
+  $("filters").innerHTML=cats.map(c=>`<button data-f="${esc(c)}" class="${FILTER===c?"on":""}">${esc(c==="all"?"All Agents":c)}</button>`).join("");
+  document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;renderFilters();renderAgents();});
+}
+function renderAgents(){
+  const list=AGENTS.filter(a=>FILTER==="all"||a.category===FILTER);
+  $("agentCount").textContent=AGENTS.length+" AGENTS";
+  $("agentGrid").innerHTML=list.map(a=>{
+    const runId=agentRunnable(a);
+    const keyOn=a.status==="key-slot"&&KEYSLOTS[a.id==="openhands-cloud"?"openhands":a.id]?.connected;
+    const statusTxt=keyOn?"🟢 Connected (Key)":STATUS_LABEL[a.status];
+    const sel=runId&&SELECTED.has(runId);
+    return `<div class="agent ${sel?"sel":""}">
+      <h3>${esc(a.name)}</h3>
+      <span class="pill p-${esc(a.status)}">${esc(statusTxt)}</span><span class="pill p-class">${esc(CLASS_LABEL[a.class]||a.class)}</span>
+      <p>${esc(a.what)}</p>
+      <p><b>Free:</b> ${esc(a.free)}</p>
+      <details><summary>Details — paid / signup / limits</summary>
+      <p><b>Paid:</b> ${esc(a.paid)}</p><p><b>Signup:</b> ${esc(a.signup)}</p>
+      <p><b>API:</b> ${esc(a.api)}</p><p><b>Card:</b> ${esc(a.card)} · <b>Mobile:</b> ${esc(a.mobile)}</p>
+      <p><b>Commercial:</b> ${esc(a.commercial)}</p><p><b>Restrictions:</b> ${esc(a.deployment)}</p></details>
+      <div class="acts">
+      ${runId?`<button class="btn-small ${sel?"btn-gold":"btn-blue"}" onclick="toggleAgent('${esc(runId)}')">${sel?"✓ Selected":"Select"}</button>`:""}
+      <button class="btn-small btn-cyan" onclick="copyPrompt()">Copy Prompt</button>
+      <button class="btn-small btn-blue" onclick="window.open('${esc(a.url)}','_blank')">Official Site</button>
+      </div></div>`;
+  }).join("");
+}
+window.toggleAgent=id=>{SELECTED.has(id)?SELECTED.delete(id):SELECTED.add(id);renderAgents();};
+window.copyPrompt=async()=>{
+  const p=$("prompt").value.trim();
+  if(!p){$("runStatus").innerHTML='<span class="err">Write a prompt first, then copy it for the external agent.</span>';return;}
+  try{await navigator.clipboard.writeText(p);$("runStatus").innerHTML='<span class="ok">Prompt copied — paste it in the official agent site.</span>';}
+  catch{$("runStatus").innerHTML='<span class="err">Copy blocked by browser — long-press the prompt box and copy manually.</span>';}
+};
+function setMode(m){
+  MODE=m;
+  $("modeCompare").classList.toggle("on",m==="compare");
+  $("modeRouter").classList.toggle("on",m==="router");
+  $("modePipeline").classList.toggle("on",m==="pipeline");
+  $("modeHelp").textContent=m==="compare"?"Compare: same task goes to every selected connected agent. Results side by side — pick the best."
+    :m==="router"?"Smart Router: detects task type, picks the best connected engine, falls back automatically on failure, and suggests external agents."
+    :"Pipeline: Builder writes → Reviewer finds bugs → Reporter summarises. Real models, real sequence.";
+}
+$("modeCompare").onclick=()=>setMode("compare");
+$("modeRouter").onclick=()=>setMode("router");
+$("modePipeline").onclick=()=>setMode("pipeline");
+function resultCard(r,runId,role){
+  return `<div class="result"><h3>${esc(role?role+" · ":"")}${esc(r.agent_name)}</h3>
+  <div class="meta">${r.ok?"🟢 Done":"🔴 Failed"} · ${esc(r.ms)} ms</div>
+  ${r.ok?`<pre>${esc(r.output)}</pre>`:`<p class="err">${esc(r.error||"failed")}</p>`}
+  ${r.ok?`<div class="row">
+    <button class="btn-small btn-gold" onclick="pickBest('${esc(runId)}','${esc(r.agent_id)}',this)">★ Pick Best</button>
+    <button class="btn-small btn-blue" onclick="toEditor(this)" data-out="${esc(r.output)}">Send to Editor</button>
+    <button class="btn-small btn-cyan" onclick="copyText(this)" data-out="${esc(r.output)}">Copy Result</button>
+  </div>`:""}</div>`;
+}
+window.pickBest=async(runId,agentId,btn)=>{
+  try{await api("/api/pick",{run_id:runId,agent_id:agentId});btn.textContent="★ Best Picked ✓";}
+  catch(e){btn.textContent="Pick failed";}
+};
+window.toEditor=btn=>{
+  let out=btn.dataset.out;
+  const m=out.match(/```(?:html)?\n([\s\S]*?)```/); if(m) out=m[1];
+  $("editor").value=out; preview(); window.scrollTo({top:$("editor").offsetTop-80,behavior:"smooth"});
+};
+window.copyText=async btn=>{try{await navigator.clipboard.writeText(btn.dataset.out);btn.textContent="Copied ✓";}catch{btn.textContent="Copy blocked";}};
+$("runBtn").onclick=async()=>{
+  const prompt=$("prompt").value.trim();
+  if(!prompt){$("runStatus").innerHTML='<span class="err">Write a task first.</span>';return;}
+  $("runBtn").disabled=true;
+  $("runStatus").innerHTML='<span class="spin"></span> Agents working — real engines, please wait…';
+  $("results").innerHTML="";
+  try{
+    if(MODE==="compare"){
+      const agents=[...SELECTED];
+      if(!agents.length) throw new Error("Select at least one connected agent below.");
+      const d=await api("/api/run",{prompt,agents});
+      LAST_RUN=d.run_id;
+      $("results").innerHTML=d.results.map(r=>resultCard(r,d.run_id)).join("");
+      $("runStatus").innerHTML=`<span class="ok">Done — ${d.results.filter(r=>r.ok).length}/${d.results.length} agents answered.</span>`;
+    }else if(MODE==="router"){
+      const d=await api("/api/router",{prompt});
+      LAST_RUN=d.run_id;
+      const ext=(d.external_suggestions||[]).map(id=>{const a=AGENTS.find(x=>x.id===id);return a?`<button class="btn-small btn-cyan" onclick="window.open('${esc(a.url)}','_blank')">${esc(a.name)}</button>`:"";}).join(" ");
+      $("results").innerHTML=`<div class="result"><h3>Smart Router</h3>
+        <p class="small"><b>Task type:</b> ${esc(d.task_type)}<br><b>Chain tried:</b> ${d.attempts.map(a=>esc(a.agent_name)+(a.ok?" ✓":" ✗")).join(" → ")}</p>
+        ${d.note?`<p class="small">${esc(d.note)}</p>`:""}
+        ${ext?`<p class="small"><b>External agents for this task:</b></p><div class="row">${ext}</div>`:""}</div>`
+        +(d.result?resultCard(d.result,d.run_id):'<p class="err">All connected engines failed — see chain above. No fake result shown.</p>');
+      $("runStatus").innerHTML=d.ok?'<span class="ok">Router done.</span>':'<span class="err">Router: no engine succeeded.</span>';
+    }else{
+      const d=await api("/api/pipeline",{prompt});
+      LAST_RUN=d.run_id;
+      $("results").innerHTML=d.steps.map(s=>resultCard(s,d.run_id,s.role)).join("");
+      $("runStatus").innerHTML='<span class="ok">Pipeline done.</span>';
+    }
+    loadHistory();
+  }catch(e){
+    $("runStatus").innerHTML='<span class="err">'+esc(e.message)+'</span>';
+  }
+  $("runBtn").disabled=false;
+};
+function preview(){$("preview").srcdoc=$("editor").value||"<p style='font-family:sans-serif;padding:20px'>Preview is empty.</p>";}
+$("previewBtn").onclick=preview;
+let CURRENT_PROJECT=null;
+$("saveBtn").onclick=async()=>{
+  try{
+    const d=await api("/api/projects",{id:CURRENT_PROJECT,name:$("projName").value.trim()||"Untitled Project",kind:"html",content:$("editor").value});
+    CURRENT_PROJECT=d.id;$("projStatus").innerHTML='<span class="ok">Project saved ✓</span>';loadProjects();
+  }catch(e){$("projStatus").innerHTML='<span class="err">'+esc(e.message)+'</span>';}
+};
+$("exportBtn").onclick=()=>{
+  const blob=new Blob([$("editor").value],{type:"text/html"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=($("projName").value.trim()||"raheem-project").replace(/[^\w-]+/g,"-")+".html";a.click();
+};
+async function loadProjects(){
+  try{
+    const d=await api("/api/projects");
+    $("projectList").innerHTML=d.projects.length?d.projects.map(p=>
+      `<p>📁 <b>${esc(p.name)}</b> · ${esc(p.size)} bytes · ${new Date(p.updated).toLocaleString()}
+       <button class="btn-small btn-blue" onclick="openProject('${esc(p.id)}')">Open</button></p>`).join("")
+      :"No saved projects yet.";
+  }catch(e){$("projectList").textContent="Projects unavailable: "+e.message;}
+}
+window.openProject=async id=>{
+  try{const d=await api("/api/project?id="+encodeURIComponent(id));
+    CURRENT_PROJECT=d.project.id;$("projName").value=d.project.name;$("editor").value=d.project.content;preview();
+  }catch(e){$("projStatus").innerHTML='<span class="err">'+esc(e.message)+'</span>';}
+};
+async function loadHistory(){
+  try{
+    const d=await api("/api/history");
+    $("historyList").innerHTML=d.runs.length?d.runs.slice(0,15).map(r=>
+      `<p>🕘 ${new Date(r.ts).toLocaleString()} · <b>${esc(r.via)}</b>/${esc(r.task_type)} — ${esc(r.prompt.slice(0,90))}<br>
+       <span class="meta">${r.agents.map(a=>esc(a.agent_name)+(a.ok?" ✓":" ✗")+(a.picked?" ★":"")).join(" · ")}</span></p>`).join("")
+      :"No runs yet.";
+  }catch(e){$("historyList").textContent="History unavailable: "+e.message;}
+}
+async function loadAdmin(){
+  if(ROLE!=="owner") return;
+  $("adminCard").style.display="block";
+  try{
+    const d=await api("/api/admin");
+    $("adminBody").innerHTML=`<p><b>Total runs:</b> ${esc(d.total_runs)} · <b>Your runs today:</b> ${esc(d.usage_today_owner)}</p>
+    <table><tr><th>Agent</th><th>Runs</th><th>OK</th><th>Avg ms</th></tr>
+    ${d.agent_stats.map(s=>`<tr><td>${esc(s.agent_name)}</td><td>${esc(s.total)}</td><td>${esc(s.ok_count)}</td><td>${esc(s.avg_ms)}</td></tr>`).join("")}</table>
+    <details><summary>Recent errors (${d.recent_errors.length})</summary>${d.recent_errors.map(e=>`<p class="err">${esc(e.agent_name)}: ${esc(e.error)}</p>`).join("")||"<p>None</p>"}</details>
+    <details><summary>Activity log</summary>${d.activity.slice(0,20).map(a=>`<p>${new Date(a.ts).toLocaleString()} · ${esc(a.user_name)} · ${esc(a.action)} · ${esc(a.detail)}</p>`).join("")}</details>`;
+    const names={gemini:"Gemini API Key",openrouter:"OpenRouter API Key",groq:"Groq API Key",zai:"Z.AI API Key",openhands:"OpenHands Cloud API Key"};
+    $("keySlots").innerHTML=Object.keys(names).map(p=>`
+      <p><b>${esc(names[p])}</b> — ${KEYSLOTS[p]?.connected?'<span class="ok">Connected ✓</span>':'<span class="err">Not Connected</span>'}</p>
+      <div class="row"><input type="password" id="key-${p}" placeholder="Paste free API key" autocomplete="off">
+      <button class="btn-blue" onclick="saveKey('${p}')">Save Key</button>
+      ${KEYSLOTS[p]?.connected?`<button class="btn-cyan" onclick="removeKey('${p}')">Remove</button>`:""}</div>`).join("");
+  }catch(e){$("adminBody").innerHTML='<span class="err">'+esc(e.message)+'</span>';}
+}
+window.saveKey=async p=>{
+  const v=$("key-"+p).value.trim(); if(!v) return;
+  try{const d=await api("/api/keys",{provider:p,key:v});KEYSLOTS=d.key_slots;$("key-"+p).value="";renderAgents();loadAdmin();}
+  catch(e){alert(e.message);}
+};
+window.removeKey=async p=>{
+  try{const d=await api("/api/keys",{provider:p,key:""});KEYSLOTS=d.key_slots;renderAgents();loadAdmin();}
+  catch(e){alert(e.message);}
+};
+async function init(){
+  try{
+    const r=await fetch("agents.json");const d=await r.json();AGENTS=d.agents;
+  }catch{AGENTS=[];}
+  renderFilters();renderAgents();
+  try{
+    const d=await api("/api/agents");ROLE=d.user.role;KEYSLOTS=d.key_slots||{};
+    renderAgents();loadProjects();loadHistory();loadAdmin();
+  }catch(e){
+    $("runStatus").innerHTML='<span class="err">Engine connection: '+esc(e.message)+' (login through the gate first)</span>';
+  }
+}
+init();
+</script>
+<script src="gate.js?v=5"></script>
+</body>
+</html>
