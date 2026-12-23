@@ -1,4 +1,4 @@
-/* RAHEEM AI COMMAND CENTER — API worker (separate from raheem488-api; never breaks it)
+/* RAHEEM AI HUB — API worker (separate from raheem488-api; never breaks it)
    Auth: reuses RAHEEM 488 PIN-gate token, verified server-side via raheem488-api /api/me.
    Engines: Cloudflare Workers AI (no key) + provider adapters (Gemini/OpenRouter/Groq/Z.AI)
    active only when owner pastes a key into secure slots. Keys stored AES-GCM encrypted in KV
@@ -29,7 +29,7 @@ async function authUser(req, env) {
   const t = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   if (!t) return null;
   try {
-    const init = { headers: { Authorization: "Bearer " + t, "User-Agent": "Mozilla/5.0 RaheemCommandCenter" } };
+    const init = { headers: { Authorization: "Bearer " + t, "User-Agent": "Mozilla/5.0 RaheemAIHub" } };
     const r = env && env.AUTH_SVC ? await env.AUTH_SVC.fetch(AUTH_API + "/api/me", init) : await fetch(AUTH_API + "/api/me", init);
     const d = await r.json().catch(() => ({}));
     return r.ok && d.ok ? d.user : null;
@@ -83,11 +83,12 @@ async function keyStatus(env) {
   }
   return out;
 }
-const SYS = "You are an AI agent inside RAHEEM AI COMMAND CENTER. Answer helpfully and honestly. If asked for code or a website, return complete working code. Reply in the user's language (Urdu script if the user writes Urdu).";
+const SYS = "You are an AI agent inside RAHEEM AI HUB. Answer helpfully and honestly. If asked for code or a website, return complete working code. Reply in the user's language (Urdu script if the user writes Urdu).";
 async function runWorkersAI(env, agent, prompt) {
   const t0 = Date.now();
-  const r = await env.AI.run(agent.model, { messages: [{ role: "system", content: SYS }, { role: "user", content: prompt }], max_tokens: 1500, temperature: 0.6 });
-  const text = (r && (r.response || r.result?.response || r.choices?.[0]?.message?.content || r.result?.choices?.[0]?.message?.content)) || "";
+  const r = await env.AI.run(agent.model, { messages: [{ role: "system", content: SYS }, { role: "user", content: prompt }], max_tokens: 8000, temperature: 0.6 });
+  const rawText = (r && (r.response || r.result?.response || r.choices?.[0]?.message?.content || r.result?.choices?.[0]?.message?.content)) || "";
+  const text = String(rawText||"").replace(/<think>[\s\S]*?<\/think>/g,"").trim();
   if (!text) throw new Error("empty response from model");
   return { agent_id: agent.id, agent_name: agent.name, ok: true, ms: Date.now() - t0, output: text };
 }
@@ -107,7 +108,7 @@ async function runProvider(env, providerId, prompt) {
   const r = await fetch(p.base, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
-    body: JSON.stringify({ model: p.model, messages: [{ role: "system", content: SYS }, { role: "user", content: prompt }], max_tokens: 1500 }),
+    body: JSON.stringify({ model: p.model, messages: [{ role: "system", content: SYS }, { role: "user", content: prompt }], max_tokens: 8000 }),
   });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) return { agent_id: "prov-" + providerId, agent_name: p.name, ok: false, ms: Date.now() - t0, error: "Provider HTTP " + r.status + ": " + String(d?.error?.message || "").slice(0, 200) };

@@ -1,4 +1,4 @@
-# RAHEEM AI COMMAND CENTER
+# RAHEEM AI HUB
 ONE WEBSITE — MULTIPLE AI AGENTS — UNLIMITED POSSIBILITIES
 
 Unified multi-agent AI workspace (mobile-first, free-first, no card).

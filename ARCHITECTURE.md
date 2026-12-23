@@ -1,5 +1,4 @@
-> ⚠️ ERROR-FIXER NOTE (2026-12-23 06:56 PKT): research landed 06:50 PKT (research/RESEARCH-MATRIX.md, 30 entries = 18 named + finds + 3 Workers AI engines; agents.json matches count and carries free/paid/signup/card per entry). OPEN MISMATCH: worker/worker.js + agents.json name connected engines Qwen3.8 27B / GLM-4.7 Flash / Gemma 4 26B (@cf/qwen/qwen3.8-27b, @cf/zai-org/glm-4.7-flash, @cf/google/gemma-4-26b-a4b-it) with NO source in research — qwen3.8-27b is sourced only as a Groq model (part-B). Matrix + part-D verified connected models are @cf/qwen/qwen3-30b-a3b-fp8, @cf/meta/llama-3.2-3b-instruct, @cf/meta/llama-3.2-1b-instruct. Align code+agents.json to verified IDs (or prove the new IDs from the live Workers AI catalog) and live-test each engine before any complete/connected claim.
->
+> ✅ ERROR-FIXER NOTE RESOLVED (2026-12-23 07:06 PKT check): the 06:56 mismatch is closed — the matrix models Qwen3 30B / Llama 3.2 3B / 1B returned Workers AI 5028 deprecated (2026-11-20), so worker + agents.json now use Qwen3.8 27B (@cf/qwen/qwen3.8-27b), GLM-4.7 Flash (@cf/zai-org/glm-4.7-flash) and Gemma 4 26B (@cf/google/gemma-4-26b-a4b-it), live-tested with verbatim Urdu answers in TESTING-REPORT.md. Provider adapters remain Not Connected until owner pastes free keys; owner phone verdict pending.
 # RAHEEM AI COMMAND CENTER — Architecture
 Date: 2026-12-23 PKT · Revised after research matrix (research/RESEARCH-MATRIX.md, 30 entries) + infra recon (research/part-D-infra.md) · Owner: Muhammad Raheem Chandio · Tagline: ONE WEBSITE — MULTIPLE AI AGENTS — UNLIMITED POSSIBILITIES
 
@@ -43,7 +42,7 @@ No fake agent-running, no invented results, no hidden paid service, no card anyw
    - `POST /api/pipeline` — real multi-agent chain on distinct models
    - `POST /api/pick`, `GET/POST /api/projects`, `GET /api/project`,
      `GET /api/history`, `POST /api/keys` (owner), `GET /api/admin` (owner)
-   - Rate limiting: D1 daily counters (owner 500/day, visitors 60/day)
+   - Rate limiting: KV daily counters (owner 500/day, visitors 60/day)
 3. **KV** — namespace `raheem-command-center`: runs+results, projects, provider_keys
    (AES-GCM encrypted, never returned/logged), activity logs, usage counters.
 4. **Engines connected in MVP**

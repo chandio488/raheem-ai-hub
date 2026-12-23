@@ -44,3 +44,13 @@ deprecated ids — flagged, not changed by this project.
 - GitHub repo created + pushed (code/research/architecture). Later doc updates may lag
   the repo until next push.
 - Owner phone verdict pending (Realme C63): gate entry, dashboard, compare on mobile data.
+
+## Rename + Logo + Live Command Test + APK (2026-12-23, owner order 07:24 PKT)
+- Renamed to **RAHEEM AI HUB** everywhere user-visible (title, 🌸RAHEEM AI HUB🌸 header + gate, admin, README, user guide). Same URL https://raheem-ai-command-center.pages.dev (links unbroken). Live verified HTTP 200, MD5 = local (835618bf…), manifest.json 200.
+- Logo: correct owner logo (MD5 a4c39de3b8c4d03da8f25eef4a13d2c7), gate 76px round WITH heartbeat, inside 72px round animation:none, 🌸RAHEEM AI HUB🌸 below. No big photo/square splash. Owner-login POST 200 role owner.
+- Engine check (real call): Qwen3.8 27B replied verbatim «جی ہاں، RAHEEM AI HUB کام کر رہا ہے۔» (2,132 ms model time).
+- Command test attempt 1 (07:26:53–07:27:55 PKT, 61.4s): FAILED honestly — both Workers AI engines "empty response from model" (max_tokens 1500 too small for a full website), Gemini Not Connected. Fix: worker max_tokens raised to 8000, think-block stripping, redeployed, health OK.
+- Command test attempt 2: **START 07:28:30 PKT, END 07:31:35 PKT, duration 185.4s (3 min 5s)**. Router classified `website`, chain Qwen3.8 27B → Gemini → GLM-4.7 Flash. Qwen timed out (3046), Gemini Not Connected (empty key slot), **GLM-4.7 Flash built it** (59,698 ms, 12,422 chars HTML). External suggestions: bolt/lovable/v0/dyad.
+- Generated site: complete single-file Live TV site (search, categories All/News/Sports/Entertainment/Islamic, player iframe, 10 channels, ONLY official YouTube /streams links — Geo News, ARY News, Dunya News, Samaa TV, PTV Sports, A Sports, HUM TV, ARY Digital, Madani Channel, Peace TV; no invented/restream URLs). Raw output saved `~/workspace/raheem-ai-hub-live-tv/generated-by-hub-raw.html`; only additions by Muse: real round logo + 🌸RAHEEM LIVE TV🌸, PIN gate, manifest.
+- Deployed: https://raheem-ai-hub-live-tv.pages.dev — live HTTP 200, MD5 = local, gate + logo 200, owner-login from new origin 200 (CORS raheem* regex).
+- APK: RAHEEM AI HUB WebView wrapper, package `com.raheem.aihub`, versionCode 1 / 1.0, round logo icon, defensive try/catch launch-init with Urdu fallback (fixed-rules correction 07:32 PKT), apksigner v2+v3 verified, aapt badging checked. Size 238,837 bytes (0.23 MB), MD5 619891c6f530fbd2c1457094f458ab09. فون جانچ باقی — not phone-proven until owner opens it.

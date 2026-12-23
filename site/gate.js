@@ -30,7 +30,7 @@ const css=document.createElement("style");css.textContent=`
 document.head.appendChild(css);
 const g=document.createElement("div");g.id="pinGate";g.innerHTML=`<div class="box">
 <img class="ph" src="raheem-logo.png?v=3" alt="محمد رحیم چانڈیو">
-<h2>🌸RAHEEM AI COMMAND CENTER🌸</h2>
+<h2>🌸RAHEEM AI HUB🌸</h2>
 <div class="tabs">
 <button id="pgTabCust" class="on">👤 کسٹمر داخلہ</button>
 <button id="pgTabOwner">👑 مالک داخلہ</button>

@@ -1,4 +1,4 @@
-# RAHEEM AI COMMAND CENTER — آسان اردو گائیڈ
+# RAHEEM AI HUB — آسان اردو گائیڈ
 
 ## ویب سائٹ
 https://raheem-ai-command-center.pages.dev
